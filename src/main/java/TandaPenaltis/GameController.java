@@ -1,7 +1,6 @@
 package TandaPenaltis;
 
 
-import Database.ConexionDB;
 import Dominio.PenaltyShotooutSimulator;
 
 import java.util.ArrayList;
@@ -15,7 +14,6 @@ public class GameController {
 
         public void startGame(){
 
-
             List<MatchHistoryDTO> history = DatabaseManager.getMatchHistory();
 
             if(history.isEmpty()){
@@ -28,32 +26,22 @@ public class GameController {
             }
             System.out.println(" ");
 
-            Player myStriker = console.requestPlayerData("Striker");
+            List<Player> myKicker = console.requestKickerData();
 
-            Player myMidfielder = console.requestPlayerData("Midfielder");
-
-            Player myGoalkeeper = console.requestPlayerData("Goalkeeper");
+            Player myGoalkeeper = console.requestGKData();
 
             boolean keepPlaying;
 
             RosterManager roster = new RosterManager();
 
-            roster.addPlayer(myStriker);
-            roster.addPlayer(myMidfielder);
-            roster.addPlayer(myGoalkeeper);
+            roster.addKicker(myKicker);
+            roster.addGoalKeeper(myGoalkeeper);
 
             do {
 
                 int dorsalPicked = console.RequestJerseyNumber();
                 Player bestKicker = roster.searchPlayer(dorsalPicked);
                 String nameKicker;
-
-                if (bestKicker != null) {
-                    System.out.println("El DT ha escogido a " + bestKicker.getName() + " para patear el penalti!!");
-                } else {
-                    System.out.println("¡Dorsal no encontrado! Por defecto, el Striker " + myStriker.getName() + " tomará la responsabilidad.");
-                    bestKicker = myStriker;
-                }
 
                 PenaltyShotooutSimulator referee = new PenaltyShotooutSimulator();
 

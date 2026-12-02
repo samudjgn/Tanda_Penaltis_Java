@@ -8,9 +8,9 @@ package TandaPenaltis;
  *
  * @author samuito
  */
-public class Striker extends Player implements ReactionPenalty {
+public class Kicker extends Player implements ReactionPenalty {
     
-    public Striker(String name, int jerseyNumber, int levelSkill) {
+    public Kicker(String name, int jerseyNumber, int levelSkill) {
         super(name, jerseyNumber, levelSkill);
     }
       
@@ -20,7 +20,7 @@ public class Striker extends Player implements ReactionPenalty {
        int luckyFactor = (int) (Math.random()* 20);
        
        int finalShoot = getSkillLevel() + luckyFactor;
-       System.out.println("Nivel de habilidad del delantero: "+ getSkillLevel());
+       System.out.println("Nivel de habilidad del pateador: "+ getSkillLevel());
        System.out.println("Nivel de suerte: "+luckyFactor);
        return finalShoot;
    }

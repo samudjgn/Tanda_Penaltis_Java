@@ -1,31 +1,49 @@
 package TandaPenaltis;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleUI {
 
     private Scanner sc = new Scanner(System.in);
 
-    public Player requestPlayerData(String namePosition){
+    public List<Player> requestKickerData(){
 
-        System.out.println("Ingrese el nombre del "+namePosition);
+        List<Player> kickerList = new ArrayList<>();
+
+            for (int i = 0; i < 5; i++) {
+                System.out.println("--- Pateador #" + (i + 1) + " ---");
+                System.out.println("Ingrese el nombre del pateador");
+                String name = sc.nextLine();
+
+                System.out.println("Ingrese el dorsal del pateador");
+                int dorsal = sc.nextInt();
+
+                System.out.println("Ingrese el nivel de habilidad del pateador");
+                int skill = sc.nextInt();
+
+                sc.nextLine();
+
+                kickerList.add(new Kicker(name, dorsal, skill));
+                }
+            return kickerList;
+        }
+
+    public Player requestGKData(){
+        System.out.println("---Datos del arquero---");
+        System.out.println("Ingrese el nombre del arquero");
         String name = sc.nextLine();
 
-        System.out.println("Ingrese el dorsal del "+namePosition);
+        System.out.println("Ingrese el dorsal del arquero");
         int dorsal = sc.nextInt();
 
-        System.out.println("Ingrese el nivel de habilidad del "+namePosition);
+        System.out.println("Ingrese el nivel de habilidad del arquero");
         int skill = sc.nextInt();
 
         sc.nextLine();
 
-        if (namePosition.equalsIgnoreCase("Striker")) {
-            return new Striker(name, dorsal, skill);
-        }else if(namePosition.equalsIgnoreCase("Midfielder")){
-            return new Midfielder(name, dorsal, skill);
-        }else{
-            return new Goalkeeper(name, dorsal, skill);
-        }
+        return new Goalkeeper(name, dorsal, skill);
     }
 
     public int RequestJerseyNumber(){
@@ -42,3 +60,4 @@ public class ConsoleUI {
         return request.equalsIgnoreCase("S");
     }
 }
+
