@@ -1,7 +1,7 @@
 package TandaPenaltis;
 
 
-import Dominio.PenaltyShotooutSimulator;
+import Dominio.PenaltyShootoutSimulator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,50 +9,46 @@ import java.util.List;
 public class GameController {
 
     private ConsoleUI console = new ConsoleUI();
-    private ArrayList<PenaltyShotooutRegister> matchHistory = new ArrayList<>();
+    private ArrayList<PenaltyShootoutRegister> matchHistory = new ArrayList<>();
 
 
-        public void startGame(){
+        public void startGame() {
 
             List<MatchHistoryDTO> history = DatabaseManager.getMatchHistory();
 
-            if(history.isEmpty()){
+            if (history.isEmpty()) {
                 System.out.println("No historical matches found");
             }
 
-            for(MatchHistoryDTO historical : history){
+            for (MatchHistoryDTO historical : history) {
                 System.out.println("Tirador: " + historical.getKickerName() + " - Goles: " + historical.getGoals() + " | vs | Arquero : "
                         + historical.getGoalkeeperName() + " - Atajadas: " + historical.getSaves());
             }
             System.out.println(" ");
 
-            List<Player> myKicker = console.requestKickerData();
-
-            Player myGoalkeeper = console.requestGKData();
 
             boolean keepPlaying;
-
-            RosterManager roster = new RosterManager();
-
-            roster.addKicker(myKicker);
-            roster.addGoalKeeper(myGoalkeeper);
+            PenaltyShootoutSimulator referee = new PenaltyShootoutSimulator();
 
             do {
 
-                int dorsalPicked = console.RequestJerseyNumber();
-                Player bestKicker = roster.searchPlayer(dorsalPicked);
-                String nameKicker;
+                List<Player> myKicker = console.requestKickerData();
+                Player myGoalkeeper = console.requestGKData();
 
-                PenaltyShotooutSimulator referee = new PenaltyShotooutSimulator();
+                RosterManager roster = new RosterManager();
 
-                PenaltyShotooutRegister finalRecord = referee.runPenaltyShotoout(bestKicker, myGoalkeeper);
-                matchHistory.add(finalRecord);
+                roster.addKicker(myKicker);
+                roster.addGoalKeeper(myGoalkeeper);
 
-                int firstgameGoals = matchHistory.get(0).getGoals();
+                List<PenaltyShootoutRegister> currentShootout =  new ArrayList<>();
 
-                System.out.println("Los goles del primer juego fueron: " + firstgameGoals);
+                for(Player kicker : myKicker){
+                    System.out.println("\n>>> Turno de patear para: " + kicker.getName());
+                    PenaltyShootoutRegister record = referee.runPenaltyShootout(kicker, myGoalkeeper);
+                    currentShootout.add(record);
+                }
 
-                DatabaseManager.savePenaltyShotoout(finalRecord);
+                DatabaseManager.savePenaltyShootoutBatch(currentShootout);
                 keepPlaying = console.askAnotherRound();
 
             }while(keepPlaying);

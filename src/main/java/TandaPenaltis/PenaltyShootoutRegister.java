@@ -1,13 +1,13 @@
 package TandaPenaltis;
 
-public class PenaltyShotooutRegister {
+public class PenaltyShootoutRegister {
 
     private Player kicker;
     private Player goalkeeper;
     private int goals;
     private int saves;
 
-    public PenaltyShotooutRegister(Player kicker, Player goalkeeper, int goals, int saves) {
+    public PenaltyShootoutRegister(Player kicker, Player goalkeeper, int goals, int saves) {
         this.kicker = kicker;
         this.goalkeeper = goalkeeper;
         this.goals = goals;

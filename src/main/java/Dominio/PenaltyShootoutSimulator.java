@@ -1,42 +1,42 @@
 package Dominio;
 
 import TandaPenaltis.Player;
-import TandaPenaltis.PenaltyShotooutRegister;
+import TandaPenaltis.PenaltyShootoutRegister;
 
-public class PenaltyShotooutSimulator {
+public class PenaltyShootoutSimulator {
 
-    public PenaltyShotooutRegister runPenaltyShotoout(Player striker, Player goalkeeper){
+    public PenaltyShootoutRegister runPenaltyShootout(Player kicker, Player goalkeeper){
         int goals=0;
         int saves=0;
         int posts = 0;
 
-        String nameShooter = striker.getName();
+        String nameShooter = kicker.getName();
         String nameGK = goalkeeper.getName();
 
         for(int i = 1; i<=5; i++){
 
             System.out.println("Cobro "+i+"!!");
 
-            int finalShotPower = striker.executeAction();
+            int finalShotPower = kicker.executeAction();
             int finalSaveLevel = goalkeeper.executeAction();
 
             if(finalShotPower>finalSaveLevel){
                 System.out.println("GOOOL DE "+nameShooter+"!!");
                 goals++;
 
-                striker.celebrateSuccess();
+                kicker.celebrateSuccess();
                 goalkeeper.lamentFailure();
             }else if(finalShotPower<finalSaveLevel){
                 System.out.println("ATAJADON DE "+nameGK+"!!" );
                 saves++;
 
                 goalkeeper.celebrateSuccess();
-                striker.lamentFailure();
+                kicker.lamentFailure();
             }else{
                 System.out.println("Palo!!");
                 posts++;
 
-                striker.lamentFailure();
+                kicker.lamentFailure();
             }
         }
 
@@ -51,7 +51,7 @@ public class PenaltyShotooutSimulator {
             System.out.println("¡Es un empate!");
         }
 
-        PenaltyShotooutRegister record = new PenaltyShotooutRegister(striker, goalkeeper, goals, saves);
+        PenaltyShootoutRegister record = new PenaltyShootoutRegister(kicker, goalkeeper, goals, saves);
 
         return record;
     }
