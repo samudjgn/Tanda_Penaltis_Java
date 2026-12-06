@@ -5,9 +5,9 @@ import java.util.List;
 
 public class ShootoutSummaryDTO {
 
-    private String goalkeeperName;
-    private int shootoutId;
-    private List<ShotDetailDTO> shots;
+    private final String goalkeeperName;
+    private final int shootoutId;
+    private final List<ShotDetailDTO> shots;
 
     public ShootoutSummaryDTO(int shootoutId, String goalkeeperName) {
         this.shootoutId = shootoutId;
