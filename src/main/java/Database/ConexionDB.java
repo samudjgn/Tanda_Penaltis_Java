@@ -11,13 +11,7 @@ public class ConexionDB {
     private static final String PASSWORD = "my_password";
 
     public static Connection getConnection() throws SQLException {
-        Connection connection = null;
-
-        connection = DriverManager.getConnection(URL, USER, PASSWORD);
-
-            System.out.println("¡Conexión exitosa a la base de datos de tu torneo!");
-
-        return connection;
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
     }
