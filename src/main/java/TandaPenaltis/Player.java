@@ -9,9 +9,9 @@ package TandaPenaltis;
  * @author samuito
  */
 public abstract class Player implements ReactionPenalty {
-    private String name;
-    private int jerseyNumber;
-    private int skillLevel; //Habilidad base del 1 al 100
+    private final String name;
+    private final int jerseyNumber;
+    private final int skillLevel; //Habilidad base del 1 al 100
 
     private int dbId; // Para almacenar el ID generado por MySQL
     
@@ -26,25 +26,13 @@ public abstract class Player implements ReactionPenalty {
     public String getName(){
         return name;
     }
-
-    public void setName(String name){
-        this.name = name;
-    }
     
     public int getJerseyNumber(){
         return jerseyNumber;
     }
     
-    public void setjerseyNumber(int numberShirt){
-        this.jerseyNumber = jerseyNumber;
-    }
-    
     public int getSkillLevel(){
         return skillLevel;
-    }
-
-    public void setlevelSkill(int levelSkill){
-        this.skillLevel = skillLevel;
     }
 
     public int getDbId() {
