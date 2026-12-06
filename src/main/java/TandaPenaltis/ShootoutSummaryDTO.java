@@ -1,22 +1,33 @@
 package TandaPenaltis;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ShootoutSummaryDTO {
 
-    private String nameGoalkeeper;
+    private String goalkeeperName;
+    private int shootoutId;
     private List<ShotDetailDTO> shots;
 
-    public ShootoutSummaryDTO(String nameGoalkeeper, List<ShotDetailDTO> shots) {
-        this.nameGoalkeeper = nameGoalkeeper;
-        this.shots = shots;
+    public ShootoutSummaryDTO(int shootoutId, String goalkeeperName) {
+        this.shootoutId = shootoutId;
+        this.goalkeeperName = goalkeeperName;
+        this.shots = new ArrayList<>();
     }
 
-    public String getNameGoalkeeper() {
-        return nameGoalkeeper;
+    public void addShot(ShotDetailDTO shot) {
+        this.shots.add(shot);
     }
 
-    public String getshots() {
-        return shots.toString();
+    public String getGoalkeeperName() {
+        return goalkeeperName;
+    }
+
+    public int getShootoutId() {
+        return shootoutId;
+    }
+
+    public List<ShotDetailDTO> getShots() {
+        return shots;
     }
 }
