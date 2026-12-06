@@ -8,7 +8,7 @@ public class ConexionDB {
 
     private static final String URL = "jdbc:mysql://localhost:3306/torneo_penaltis";
     private static final String USER = "samu_db";
-    private static final String PASSWORD = "s4mu1t0123321";
+    private static final String PASSWORD = "my_pasword";
 
     public static Connection getConnection() {
         Connection connection = null;
