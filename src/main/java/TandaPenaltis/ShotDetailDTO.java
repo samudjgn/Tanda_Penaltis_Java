@@ -2,9 +2,9 @@ package TandaPenaltis;
 
 public class ShotDetailDTO {
 
-    private String kickerName;
-    private int goals;
-    private int saves;
+    private final String kickerName;
+    private final int goals;
+    private final int saves;
 
     public ShotDetailDTO(String kickerName, int goals, int saves) {
         this.kickerName = kickerName;
