@@ -9,21 +9,34 @@ import java.util.List;
 public class GameController {
 
     private ConsoleUI console = new ConsoleUI();
-    private ArrayList<PenaltyShootoutRegister> matchHistory = new ArrayList<>();
-
 
         public void startGame() {
 
-            List<MatchHistoryDTO> history = DatabaseManager.getMatchHistory();
+            List<ShootoutSummaryDTO> shootoutHistory = DatabaseManager.getShootoutHistory();
 
-            if (history.isEmpty()) {
+            if (shootoutHistory.isEmpty()) {
                 System.out.println("No historical matches found");
             }
 
-            for (MatchHistoryDTO historical : history) {
-                System.out.println("Tirador: " + historical.getKickerName() + " - Goles: " + historical.getGoals() + " | vs | Arquero : "
-                        + historical.getGoalkeeperName() + " - Atajadas: " + historical.getSaves());
+            for (ShootoutSummaryDTO historical : shootoutHistory){
+                System.out.println("======= TANDA #"+historical.getShootoutId()+" | Arquero: "+historical.getGoalkeeperName()+" =======");
+                int cumulativeGoals = 0;
+                int cumulativeSaves = 0;
+                for(ShotDetailDTO penalty : historical.getShots()){
+                    String simbol;
+                    if(penalty.getGoals() > 0){
+                        cumulativeGoals += penalty.getGoals();
+                        simbol = "✓";
+                    }else{
+                        cumulativeSaves += penalty.getSaves();
+                        simbol = "X";
+                    }
+                    System.out.println(penalty.getKickerName()+" ["+simbol+"] - "+ "Marcador Actual: "+cumulativeGoals+"-"+cumulativeSaves);
+                }
+                System.out.println(" ");
+                System.out.println("===== Marcador Final: [" + cumulativeGoals + "-"+cumulativeSaves + "] =====");
             }
+
             System.out.println(" ");
 
 
@@ -32,21 +45,15 @@ public class GameController {
 
             do {
 
-                List<Player> myKicker = console.requestKickerData();
+                List<Player> myKickers = console.requestKickerData();
                 Player myGoalkeeper = console.requestGKData();
 
                 RosterManager roster = new RosterManager();
 
-                roster.addKicker(myKicker);
+                roster.addKicker(myKickers);
                 roster.addGoalKeeper(myGoalkeeper);
 
-                List<PenaltyShootoutRegister> currentShootout =  new ArrayList<>();
-
-                for(Player kicker : myKicker){
-                    System.out.println("\n>>> Turno de patear para: " + kicker.getName());
-                    PenaltyShootoutRegister record = referee.runPenaltyShootout(kicker, myGoalkeeper);
-                    currentShootout.add(record);
-                }
+                List<PenaltyShootoutRegister> currentShootout = referee.runFullShootout(myKickers, myGoalkeeper);
 
                 DatabaseManager.savePenaltyShootoutBatch(currentShootout);
                 keepPlaying = console.askAnotherRound();
