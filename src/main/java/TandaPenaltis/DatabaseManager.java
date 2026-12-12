@@ -17,7 +17,7 @@ public class DatabaseManager {
             conexion.setAutoCommit(false);
             try {
 
-                Player goalkeeper = shootoutList.get(0).getGoalkeeper();
+                Player goalkeeper = shootoutList.getFirst().getGoalkeeper();
                 savePlayer(goalkeeper, conexion);
 
                 int idTandaGenerado = -1;
