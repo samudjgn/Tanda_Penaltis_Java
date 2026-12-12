@@ -1,7 +1,7 @@
 package dao;
 
+import TestClasses.TestMethodsClass;
 import dto.PlayerDTO;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,28 +10,13 @@ import java.sql.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-public class PlayerDAOImplTest {
+public class PlayerDAOImplTest extends TestMethodsClass {
 
-    private Connection connection;
     private PlayerDAOImpl playerDAO;
-    private static final String URL = "jdbc:mysql://localhost:3306/torneo_penaltis_test";
-    private static final String USER = System.getenv("DB_TEST_USER");
-    private static final String PASSWORD = System.getenv("DB_TEST_PASSWORD");
 
     @BeforeEach
-    public void setUp() throws SQLException {
-        Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-        connection.setAutoCommit(false);
-        this.connection = connection;
+    public void createDAO() throws SQLException{
         playerDAO = new PlayerDAOImpl(connection);
-    }
-
-    @AfterEach
-    public void tearDown() throws SQLException {
-        if (!connection.isClosed()) {
-            connection.rollback();
-            connection.close();
-        }
     }
 
     @Test
