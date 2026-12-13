@@ -21,7 +21,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
 
     @Test
     void saveNormalPlayerTest() throws SQLException {
-        PlayerDTO player = new PlayerDTO("Pepillo", 7, 92);
+        PlayerDTO player = new PlayerDTO("Pepillo", 7, 92, 1);
         int id = playerDAO.savePlayer(player);
         assertTrue(id > 0, "El id debe ser mayor que cero");
         try (PreparedStatement pstmt = connection.prepareStatement("SELECT * FROM Jugador WHERE id_jugador = ?")) {
@@ -37,7 +37,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
 
     @Test
     void saveCorrectlyPlayerNameWithDiaeresis() throws SQLException {
-        PlayerDTO player = new PlayerDTO("Müller", 10, 91);
+        PlayerDTO player = new PlayerDTO("Müller", 10, 91, 1);
         int id = playerDAO.savePlayer(player);
         try(PreparedStatement pstmt = connection.prepareStatement("SELECT * FROM Jugador WHERE id_jugador = ?")){
             pstmt.setInt(1, id);
@@ -50,7 +50,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
 
     @Test
     void saveCorrectlyPlayerNameWithApostrophe() throws SQLException {
-        PlayerDTO player = new PlayerDTO("D'Alessandro", 10, 91);
+        PlayerDTO player = new PlayerDTO("D'Alessandro", 10, 91,1 );
         int id = playerDAO.savePlayer(player);
         try(PreparedStatement pstmt = connection.prepareStatement("SELECT * FROM Jugador WHERE id_jugador = ?")){
             pstmt.setInt(1, id);
@@ -63,14 +63,14 @@ public class PlayerDAOImplTest extends TestMethodsClass {
 
     @Test
     void saveNamePlayerTooLong() {
-        PlayerDTO player = new PlayerDTO("Papaastatotopuluscombinadoconmessiycristianoronaldoalavezconlagambetadeneymaryeltirodehaalandlamagiaderonaldoelfenomeono", 10, 91);
+        PlayerDTO player = new PlayerDTO("Papaastatotopuluscombinadoconmessiycristianoronaldoalavezconlagambetadeneymaryeltirodehaalandlamagiaderonaldoelfenomeono", 10, 91,1 );
         assertThrows(SQLException.class, () -> playerDAO.savePlayer(player),
                 "Un nombre más largo que la columna debe lanzar SQLException");
     }
 
     @Test
     void checkIfPlayerDAODontCommit() throws SQLException {
-        PlayerDTO player = new PlayerDTO("Pepillo", 7, 92);
+        PlayerDTO player = new PlayerDTO("Pepillo", 7, 92,1 );
         int id = playerDAO.savePlayer(player);
         connection.rollback();
         try(PreparedStatement pstmt = connection.prepareStatement( "SELECT * FROM Jugador WHERE id_jugador = ?")){
@@ -82,7 +82,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
 
     @Test
     void checkIfDAODontCloseConnection() throws SQLException{
-        PlayerDTO player = new PlayerDTO("Pepete", 5, 90);
+        PlayerDTO player = new PlayerDTO("Pepete", 5, 90, 1);
         playerDAO.savePlayer(player);
 
             assertFalse(connection.isClosed(), "El DAO no debe poder cerrar la conexion");
@@ -91,7 +91,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
     @Test
     void checkIfWhenDAOReceivesAConnectionClosedThrowsException() throws SQLException{
         connection.close();
-        PlayerDTO player = new PlayerDTO("pepote", 4, 89);
+        PlayerDTO player = new PlayerDTO("pepote", 4, 89, 1);
         assertThrows(SQLException.class, () -> playerDAO.savePlayer(player), "Clase DAO no puede recibir una conexion" +
                 " ya cerrada.");
     }
