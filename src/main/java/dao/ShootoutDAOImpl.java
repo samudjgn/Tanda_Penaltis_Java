@@ -29,7 +29,6 @@ public class ShootoutDAOImpl implements ShootoutDAO{
         if (idTandaGenerado == -1) {
             throw new SQLException("No se pudo generar el ID para la tanda.");
         }
-
         return idTandaGenerado;
     }
 }
