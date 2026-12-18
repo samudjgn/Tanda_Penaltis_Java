@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,13 +63,70 @@ public class SinglePenaltyDAOImplTest extends TestMethodsClass {
     }
 
     @Test
-    void receivesEmptyList() throws SQLException{
-        PlayerDTO gk = new PlayerDTO("Neuer", 1, 93);
+    void emptyListThrowsIllegalArgumentException() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("Cech", 1, 92);
         int id_gk = playerDAO.savePlayer(gk);
         int id_shootout = shootoutDAO.saveShootout(id_gk);
         List<ShootoutRegisterDTO> details = new ArrayList<>();
 
-        assertThrows(IllegalArgumentException.class, () ->singlepenaltyDAO.savePenaltyDetails(id_shootout, details), "ola" );
+        assertThrows(IllegalArgumentException.class, () ->singlepenaltyDAO.savePenaltyDetails(id_shootout, details), "El método no puede recibir listas vacías" );
+    }
 
+    @Test
+    void nullListThrowsIllegalArgumentException() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("Kaká", 8, 93);
+        int id_gk = playerDAO.savePlayer(gk);
+        int id_shootout = shootoutDAO.saveShootout(id_gk);
+
+        assertThrows(IllegalArgumentException.class, () ->singlepenaltyDAO.savePenaltyDetails(id_shootout, null), "El método no puede recibir listas nulas" );
+    }
+
+    @Test
+    void invalidDataInTheMiddleOfInsertion()  throws SQLException {
+        PlayerDTO gk = new PlayerDTO("Casillas", 1, 92);
+        PlayerDTO kicker1 = new PlayerDTO("Zlatan", 9, 91);
+        PlayerDTO kicker2 = new PlayerDTO("Shev", 21, 90);
+        int idGk = playerDAO.savePlayer(gk);
+        int idKicker1 = playerDAO.savePlayer(kicker1);
+        int idKicker2 = playerDAO.savePlayer(kicker2);
+        int idKicker3 = -1;
+        int idshootout = shootoutDAO.saveShootout(idGk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(idKicker1,1, 0);
+        ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(idKicker2,0, 1);
+        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(idKicker3,0, 1);
+        details.add(penalty1);
+        details.add(penalty2);
+        details.add(penalty3);
+        assertThrows(SQLIntegrityConstraintViolationException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un tirador inexistente en " +
+                "medio del lote debe lanzar la excepción de integridad");
+        connection.rollback();
+
+        try(PreparedStatement pstmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM Detalle_Penalti WHERE id_tanda = ?")){
+            pstmt.setInt(1, idshootout);
+            ResultSet rs = pstmt.executeQuery();
+            assertTrue(rs.next(), "No hay elementos guardados en la lista de penaltis");
+            assertEquals(0, rs.getInt("total"), "Con id de jugador inexistente no se deben haber guardado los datos");
+        }
+    }
+
+    @Test
+    void invalidIdShootoutReceived()  throws SQLException {
+        PlayerDTO kicker1 = new PlayerDTO("Abila", 9, 80);
+        PlayerDTO kicker2 = new PlayerDTO("Benedetto", 24, 82);
+        PlayerDTO kicker3 = new PlayerDTO("Maravilla", 17, 81);
+        int idKicker1 = playerDAO.savePlayer(kicker1);
+        int idKicker2 = playerDAO.savePlayer(kicker2);
+        int idKicker3 = playerDAO.savePlayer(kicker3);
+        int idshootout = -1;
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(idKicker1,1, 0);
+        ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(idKicker2,0, 1);
+        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(idKicker3,0, 1);
+        details.add(penalty1);
+        details.add(penalty2);
+        details.add(penalty3);
+        assertThrows(SQLIntegrityConstraintViolationException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un id de tanda inexistente " +
+                "recibido debe lanzar la excepción de integridad");
     }
 }
