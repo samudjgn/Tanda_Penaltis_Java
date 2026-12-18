@@ -19,9 +19,9 @@ public class PlayerDAOImpl implements PlayerDAO {
 
         try (PreparedStatement pstmt = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
-            pstmt.setString(1, player.getPlayerName());
-            pstmt.setInt(2, player.getJerseyNumber());
-            pstmt.setInt(3, player.getSkillLevel());
+            pstmt.setString(1, player.name());
+            pstmt.setInt(2, player.jerseyNumber());
+            pstmt.setInt(3, player.skillLevel());
 
             int insertedRows = pstmt.executeUpdate();
 

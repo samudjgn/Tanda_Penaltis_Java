@@ -29,9 +29,9 @@ public class PlayerDAOImplTest extends TestMethodsClass {
             ResultSet rs = pstmt.executeQuery();
 
             assertTrue(rs.next(), "Debe existir una fila con el ID devuelto.");
-            assertEquals(player.getPlayerName(), rs.getString("nombre_jugador"), "El nombre guardado debe ser igual al envíado");
-            assertEquals(player.getJerseyNumber(), rs.getInt("dorsal_jugador"), "El dorsal guardado debe ser igual al envíado");
-            assertEquals(player.getSkillLevel(), rs.getInt("habilidad_jugador"), "El numero guardado debe ser igual al envíado");
+            assertEquals(player.name(), rs.getString("nombre_jugador"), "El nombre guardado debe ser igual al envíado");
+            assertEquals(player.jerseyNumber(), rs.getInt("dorsal_jugador"), "El dorsal guardado debe ser igual al envíado");
+            assertEquals(player.skillLevel(), rs.getInt("habilidad_jugador"), "El numero guardado debe ser igual al envíado");
         }
     }
 
@@ -44,7 +44,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
             ResultSet rs = pstmt.executeQuery();
 
             assertTrue(rs.next(), "Debe existir una fila con el id devuelto");
-            assertEquals(player.getPlayerName(), rs.getString("nombre_jugador"), "El nombre guardado debe ser igual al envíado");
+            assertEquals(player.name(), rs.getString("nombre_jugador"), "El nombre guardado debe ser igual al envíado");
         }
     }
 
@@ -57,7 +57,7 @@ public class PlayerDAOImplTest extends TestMethodsClass {
             ResultSet rs = pstmt.executeQuery();
 
             assertTrue(rs.next(), "Debe existir una fila con el id devuelto");
-            assertEquals(player.getPlayerName(), rs.getString("nombre_jugador"), "El nombre guardado debe ser igual al envíado");
+            assertEquals(player.name(), rs.getString("nombre_jugador"), "El nombre guardado debe ser igual al envíado");
         }
     }
 

@@ -4,6 +4,8 @@
  */
 package TandaPenaltis;
 
+import dto.PlayerDTO;
+
 /**
  *
  * @author samuito
