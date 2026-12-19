@@ -1,5 +1,6 @@
 package dao;
 
+import TandaPenaltis.PenaltyShootoutRegister;
 import TestClasses.TestMethodsClass;
 import dto.PlayerDTO;
 import dto.ShootoutRegisterDTO;
@@ -128,5 +129,55 @@ public class SinglePenaltyDAOImplTest extends TestMethodsClass {
         details.add(penalty3);
         assertThrows(SQLIntegrityConstraintViolationException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un id de tanda inexistente " +
                 "recibido debe lanzar la excepción de integridad");
+    }
+
+    @Test
+    void checkIfSinglePenaltyDAODontCommit() throws SQLException {
+        PlayerDTO gk = new PlayerDTO("Pepillo", 1, 92);
+        PlayerDTO kicker = new PlayerDTO("Pepolla", 9, 90);
+        int id_gk = playerDAO.savePlayer(gk);
+        int idKicker = playerDAO.savePlayer(kicker);
+        int idShootout = shootoutDAO.saveShootout(id_gk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalti = new ShootoutRegisterDTO(idKicker, 1, 0);
+        details.add(penalti);
+        singlepenaltyDAO.savePenaltyDetails(idShootout, details);
+        connection.rollback();
+        try(PreparedStatement pstmt = connection.prepareStatement( "SELECT * FROM Detalle_Penalti WHERE id_tanda = ?")){
+            pstmt.setInt(1, idShootout);
+            ResultSet rs = pstmt.executeQuery();
+            assertFalse(rs.next(), "El commit no debe poder ser realizado por ninguna clase DAO.");
+        }
+    }
+
+    @Test
+    void checkIfDAODontCloseConnection() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("Rocky", 1, 93);
+        PlayerDTO kicker = new PlayerDTO("Rocka", 9, 89);
+        int id_gk = playerDAO.savePlayer(gk);
+        int idKicker = playerDAO.savePlayer(kicker);
+        int idShootout = shootoutDAO.saveShootout(id_gk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalti = new ShootoutRegisterDTO(idKicker, 1, 0);
+        details.add(penalti);
+        singlepenaltyDAO.savePenaltyDetails(idShootout, details);
+
+        assertFalse(connection.isClosed(), "El DAO no debe poder cerrar la conexion");
+    }
+
+    @Test
+    void checkIfWhenDAOReceivesAConnectionClosedThrowsException() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("Pelelo", 1, 90);
+        PlayerDTO kicker = new PlayerDTO("Pelele", 9, 86);
+        int id_gk = playerDAO.savePlayer(gk);
+        int idKicker = playerDAO.savePlayer(kicker);
+        int idShootout = shootoutDAO.saveShootout(id_gk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalti = new ShootoutRegisterDTO(idKicker, 1, 0);
+        details.add(penalti);
+        connection.close();
+
+        assertThrows(SQLException.class, () -> singlepenaltyDAO.savePenaltyDetails(idShootout, details), "Clase DAO no puede recibir una conexion" +
+                " ya cerrada.");
     }
 }

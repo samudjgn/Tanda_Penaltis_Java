@@ -80,7 +80,7 @@ public class ShootoutDAOImplTest extends TestMethodsClass {
 
 
     @Test
-    void checkIfPlayerDAODontCommit() throws SQLException {
+    void checkIfShootoutDAODontCommit() throws SQLException {
         PlayerDTO player = new PlayerDTO("Pepillo", 7, 92);
         int id_gk = playerDAO.savePlayer(player);
         shootoutDAO.saveShootout(id_gk);
