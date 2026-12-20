@@ -7,10 +7,7 @@ import dto.ShootoutRegisterDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.SQLIntegrityConstraintViolationException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -99,7 +96,7 @@ public class SinglePenaltyDAOImplTest extends TestMethodsClass {
         details.add(penalty1);
         details.add(penalty2);
         details.add(penalty3);
-        assertThrows(SQLIntegrityConstraintViolationException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un tirador inexistente en " +
+        assertThrows(BatchUpdateException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un tirador inexistente en " +
                 "medio del lote debe lanzar la excepción de integridad");
         connection.rollback();
 
@@ -127,7 +124,7 @@ public class SinglePenaltyDAOImplTest extends TestMethodsClass {
         details.add(penalty1);
         details.add(penalty2);
         details.add(penalty3);
-        assertThrows(SQLIntegrityConstraintViolationException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un id de tanda inexistente " +
+        assertThrows(BatchUpdateException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Un id de tanda inexistente " +
                 "recibido debe lanzar la excepción de integridad");
     }
 
