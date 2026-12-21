@@ -47,7 +47,6 @@ public class ShootoutHistoryDAOImpl implements ShootoutHistoryDAO {
                     currentSummary = new ShootoutSummaryDTO(shootoutId, gkName);
                     history.add(currentSummary);
                 }
-
                 currentSummary.addShot(new ShotDetailDTO(kickerName, goals, saves));
             }
         }
