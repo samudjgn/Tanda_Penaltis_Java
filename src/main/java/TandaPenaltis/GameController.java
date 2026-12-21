@@ -2,8 +2,9 @@ package TandaPenaltis;
 
 
 import Dominio.PenaltyShootoutSimulator;
+import dto.ShootoutSummaryDTO;
+import dto.ShotDetailDTO;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class GameController {
@@ -24,14 +25,14 @@ public class GameController {
                 int cumulativeSaves = 0;
                 for(ShotDetailDTO penalty : historical.getShots()){
                     String simbol;
-                    if(penalty.getGoals() > 0){
-                        cumulativeGoals += penalty.getGoals();
+                    if(penalty.goals() > 0){
+                        cumulativeGoals += penalty.goals();
                         simbol = "✓";
                     }else{
-                        cumulativeSaves += penalty.getSaves();
+                        cumulativeSaves += penalty.saves();
                         simbol = "X";
                     }
-                    System.out.println(penalty.getKickerName()+" ["+simbol+"] - "+ "Marcador Actual: "+cumulativeGoals+"-"+cumulativeSaves);
+                    System.out.println(penalty.kickerName()+" ["+simbol+"] - "+ "Marcador Actual: "+cumulativeGoals+"-"+cumulativeSaves);
                 }
                 System.out.println(" ");
                 System.out.println("===== Marcador Final: [" + cumulativeGoals + "-"+cumulativeSaves + "] =====");
