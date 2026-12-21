@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Database.ConexionDB;
+import dto.ShootoutSummaryDTO;
+import dto.ShotDetailDTO;
 
 public class DatabaseManager {
 
