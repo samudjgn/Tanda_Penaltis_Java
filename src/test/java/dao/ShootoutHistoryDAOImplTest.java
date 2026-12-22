@@ -198,11 +198,14 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
 
         List<ShootoutSummaryDTO> history = shootoutHistoryDAO.getShootoutHistory();
         ShootoutSummaryDTO shootout1 = history.getFirst();
+        assertEquals(2, history.size(), "Numero de datos consultados en la lista incorrecta");
         ShootoutSummaryDTO shootout2 = history.get(1);
         List<ShotDetailDTO> shots1 = shootout1.getShots();
         List<ShotDetailDTO> shots2 = shootout2.getShots();
-        assertEquals(2, shots1.size(), "Cantidad de tiros incorrecta");
-        assertEquals(2, shots2.size(), "Cantidad de tiros incorrecta");
+        assertEquals(2, shootout1.getShots().size(), "Cantidad de tiros incorrecta");
+        assertEquals(2, shootout2.getShots().size(), "Cantidad de tiros incorrecta");
+        assertEquals(gk.name(), history.getFirst().getGoalkeeperName(), "Nombre incorrecto de gk 1");
+        assertEquals(gk2.name(), history.get(1).getGoalkeeperName(), "Nombre incorrecto de gk 2");
 
         assertShotDetails(kicker1.name(), penalty1, shots1.get(0), "twoDifferentShootouts / shootout1 / tiro1");
 
