@@ -67,7 +67,7 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
     void queryWithDBEmpty() throws SQLException {
         List<ShootoutSummaryDTO> history = shootoutHistoryDAO.getShootoutHistory();
         assertNotNull(history, "La lista no puede ser nula");
-        assertTrue(history.isEmpty(), "Lista vacía debe ser notificada");
+        assertTrue(history.isEmpty(), "Si no hay datos en la base de datos debe devolver lista vacía");
     }
 
     @Test
@@ -82,9 +82,9 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
         int id_kicker2 = savePlayer(kicker2, "queryNormalDB / kicker2");
         int id_kicker3 = savePlayer(kicker3, "queryNormalDB / kicker3");
         int id_shootout = shootoutDAO.saveShootout(id_gk);
-        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 1, 0);
-        ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 0, 1);
-        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 0, 0);
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 5, 2);
+        ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 3, 7);
+        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 6, 9);
         details.add(penalty1);
         details.add(penalty2);
         details.add(penalty3);
@@ -202,7 +202,14 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
         List<ShotDetailDTO> shots1 = shootout1.getShots();
         List<ShotDetailDTO> shots2 = shootout2.getShots();
         assertEquals(2, shots1.size(), "Cantidad de tiros incorrecta");
-        assertEquals(2, shots2.size(), "Cantidad de tiros incorrecta");
+        assertEquals(2, history.size(), "El numero de datos consultados debe ser igual al guardado");
+        assertEquals(id_shootout, shootout1.getShootoutId(), "El primer id de tanda debe ser igual al guardado");
+        assertEquals(id_shootout2, shootout2.getShootoutId(), "El segundo id de tanda debe ser igual al guardado");
+        assertNotEquals(id_shootout, id_shootout2, "Los id de las tandas guardadas deben ser distintos del otro");
+        assertEquals(gk.name(), shootout1.getGoalkeeperName(), "El nombre del arquero uno debe ser consecuente al guardado");
+        assertEquals(gk2.name(), shootout2.getGoalkeeperName(), "El nombre del arquero dos debe ser consecuente al guardado");
+        assertEquals(2, shootout1.getShots().size(), "La cantidad de tiros de la tanda 1 debe ser igual a la guardada");
+        assertEquals(2, shootout2.getShots().size(), "La cantidad de tiros de la tanda 2 debe ser igual a la guardada");
 
         assertShotDetails(kicker1.name(), penalty1, shots1.get(0), "twoDifferentShootouts / shootout1 / tiro1");
 
