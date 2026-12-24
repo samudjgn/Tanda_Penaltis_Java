@@ -4,7 +4,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import Database.ConexionDB;
+import database.ConexionDB;
 import dto.ShootoutSummaryDTO;
 import dto.ShotDetailDTO;
 
