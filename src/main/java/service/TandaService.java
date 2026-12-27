@@ -4,6 +4,7 @@ import TandaPenaltis.PenaltyShootoutRegister;
 import TandaPenaltis.Player;
 import dao.PlayerDAO;
 import dao.ShootoutDAO;
+import dao.ShootoutHistoryDAO;
 import dao.SinglePenaltyDAO;
 import dto.PlayerDTO;
 import dto.ShootoutRegisterDTO;
@@ -21,15 +22,18 @@ public class TandaService {
     private final Function<Connection, PlayerDAO> playerDAOFactory;
     private final Function<Connection, ShootoutDAO> shootoutDAOFactory;
     private final Function<Connection, SinglePenaltyDAO> singlePenaltyDAOFactory;
+    private final Function<Connection, ShootoutHistoryDAO> shootoutHistoryDAOFactory;
 
     public TandaService(DataSource dataSource, Function<Connection, PlayerDAO> playerDAOFactory,
                         Function<Connection, ShootoutDAO> shootoutDAOFactory,
-                        Function<Connection, SinglePenaltyDAO> singlePenaltyDAOFactory
+                        Function<Connection, SinglePenaltyDAO> singlePenaltyDAOFactory,
+                        Function<Connection, ShootoutHistoryDAO> shootoutHistoryDAOFactory
     ) {
         this.dataSource = dataSource;
         this.playerDAOFactory = playerDAOFactory;
         this.shootoutDAOFactory = shootoutDAOFactory;
         this.singlePenaltyDAOFactory = singlePenaltyDAOFactory;
+        this.shootoutHistoryDAOFactory = shootoutHistoryDAOFactory;
     }
 
     public void saveMatchRegister(List<PenaltyShootoutRegister> shootoutRegister) throws SQLException{
@@ -86,7 +90,13 @@ public class TandaService {
         return new PlayerDTO(nameP, dorsalP, levelSk);
     }
 
-    public List<ShootoutSummaryDTO> showMatchRecord() throws SQLException{
+    public List<ShootoutSummaryDTO> getMatchHistory() throws SQLException{
+            try(Connection connection = dataSource.getConnection()){
+                ShootoutHistoryDAO shootoutHistoryDAO = shootoutHistoryDAOFactory.apply(connection);
 
+                List<ShootoutSummaryDTO> shootoutList = shootoutHistoryDAO.getShootoutHistory();
+
+                return shootoutList;
+            }
     }
 }

@@ -6,6 +6,7 @@ import TandaPenaltis.Kicker;
 import TandaPenaltis.PenaltyShootoutRegister;
 import dao.PlayerDAO;
 import dao.ShootoutDAO;
+import dao.ShootoutHistoryDAO;
 import dao.SinglePenaltyDAO;
 import dto.PlayerDTO;
 import dto.ShootoutRegisterDTO;
@@ -35,6 +36,8 @@ public class TandaServiceTest {
     @Mock
     SinglePenaltyDAO singlePenaltyDAO;
     @Mock
+    ShootoutHistoryDAO shootoutHistoryDAO;
+    @Mock
     Connection connection;
 
     private TandaService service;
@@ -43,7 +46,8 @@ public class TandaServiceTest {
     public void createService(){
         service = new TandaService(dataSource, connection -> playerDAO,
                 connection -> shootoutDAO,
-                connection -> singlePenaltyDAO);
+                connection -> singlePenaltyDAO,
+              connection -> shootoutHistoryDAO);
     }
 
     @Test

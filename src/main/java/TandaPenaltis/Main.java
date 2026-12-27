@@ -14,7 +14,7 @@ public class Main {
     public static void main(String[] args) {
 
         TandaService service = new TandaService(ConexionDB.getDataSource(), PlayerDAOImpl::new, ShootoutDAOImpl::new,
-                SinglePenaltyDAOImpl::new);
+                SinglePenaltyDAOImpl::new, ShootoutHistoryDAOImpl::new);
         GameController controller = new GameController(service);
 
         controller.startGame();
