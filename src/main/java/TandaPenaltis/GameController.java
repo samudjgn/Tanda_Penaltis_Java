@@ -4,12 +4,19 @@ package TandaPenaltis;
 import Dominio.PenaltyShootoutSimulator;
 import dto.ShootoutSummaryDTO;
 import dto.ShotDetailDTO;
+import service.TandaService;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class GameController {
 
     private ConsoleUI console = new ConsoleUI();
+    private TandaService service;
+
+    public GameController(TandaService service){
+        this.service = service;
+    }
 
         public void startGame() {
 
@@ -56,7 +63,12 @@ public class GameController {
 
                 List<PenaltyShootoutRegister> currentShootout = referee.runFullShootout(myKickers, myGoalkeeper);
 
-                DatabaseManager.savePenaltyShootoutBatch(currentShootout);
+                try{service.saveMatchRegister(currentShootout);
+                    System.out.println("La tanda fue guardada correctamente");
+                }catch(SQLException e) {
+                    console.showSQLException(e);
+                }
+
                 keepPlaying = console.askAnotherRound();
 
             }while(keepPlaying);
