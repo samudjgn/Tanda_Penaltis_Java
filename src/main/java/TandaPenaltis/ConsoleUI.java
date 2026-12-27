@@ -1,5 +1,6 @@
 package TandaPenaltis;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -46,12 +47,16 @@ public class ConsoleUI {
         return new Goalkeeper(name, dorsal, skill);
     }
 
-
     public boolean askAnotherRound(){
         System.out.println("¿Desea jugar de nuevo? Ingrese (S/N)");
         String request = sc.next();
 
         return request.equalsIgnoreCase("S");
     }
+
+    public void showSQLException(SQLException e) {
+        System.out.println("Error en la base de datos, la tanda no se guardó. [" + e.getMessage()+"]");
+    }
+
 }
 
