@@ -1,6 +1,10 @@
 
 package TandaPenaltis;
 
+import dao.*;
+import database.ConexionDB;
+import service.TandaService;
+
 /**
  *
  * @author samuito
@@ -8,7 +12,11 @@ package TandaPenaltis;
 public class Main {
 
     public static void main(String[] args) {
-        GameController controller = new GameController();
+
+        TandaService service = new TandaService(ConexionDB.getDataSource(), PlayerDAOImpl::new, ShootoutDAOImpl::new,
+                SinglePenaltyDAOImpl::new);
+        GameController controller = new GameController(service);
+
         controller.startGame();
     }
 }
