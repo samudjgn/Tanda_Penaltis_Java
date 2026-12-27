@@ -1,5 +1,8 @@
 package database;
 
+import com.mysql.cj.jdbc.MysqlDataSource;
+
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -15,5 +18,15 @@ public class ConexionDB {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
+    public static DataSource getDataSource(){
+
+        MysqlDataSource dataSource = new MysqlDataSource();
+
+        dataSource.setURL(URL);
+        dataSource.setUser(USER);
+        dataSource.setPassword(PASSWORD);
+
+        return dataSource;
+    }
     }
 
