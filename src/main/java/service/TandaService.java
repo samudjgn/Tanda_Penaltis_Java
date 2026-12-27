@@ -7,6 +7,7 @@ import dao.ShootoutDAO;
 import dao.SinglePenaltyDAO;
 import dto.PlayerDTO;
 import dto.ShootoutRegisterDTO;
+import dto.ShootoutSummaryDTO;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -83,5 +84,9 @@ public class TandaService {
         int dorsalP = player.getJerseyNumber();
         int levelSk = player.getSkillLevel();
         return new PlayerDTO(nameP, dorsalP, levelSk);
+    }
+
+    public List<ShootoutSummaryDTO> showMatchRecord() throws SQLException{
+
     }
 }
