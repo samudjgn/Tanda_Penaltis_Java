@@ -10,6 +10,7 @@ import dao.ShootoutHistoryDAO;
 import dao.SinglePenaltyDAO;
 import dto.PlayerDTO;
 import dto.ShootoutRegisterDTO;
+import dto.ShootoutSummaryDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -129,7 +130,7 @@ public class TandaServiceTest {
     }
 
     @Test
-    void failureExceptionInSinglePenaltyDaoInsertio() throws SQLException{
+    void failureExceptionInSinglePenaltyDaoInsertion() throws SQLException{
         Goalkeeper gk = new Goalkeeper("Chingatownas", 1, 92);
         Kicker kicker1 = new Kicker("Frikitikitown", 10, 94);
 
@@ -153,5 +154,23 @@ public class TandaServiceTest {
         order.verify(connection).rollback();
         order.verify(connection).close();
         verify(connection, never()).commit();
+    }
+
+    @Test
+    void happyRoadShootoutHistory() throws SQLException{
+        List<ShootoutSummaryDTO> expected = new ArrayList<>();
+        when(dataSource.getConnection()).thenReturn(connection);
+        when(shootoutHistoryDAO.getShootoutHistory()).thenReturn(expected);
+        List<ShootoutSummaryDTO> result = service.getMatchHistory();
+        assertSame(expected, result);
+        verify(connection).close();
+    }
+
+    @Test
+    void failureExceptionInHistoryCall() throws SQLException{
+        when(dataSource.getConnection()).thenReturn(connection);
+        when(shootoutHistoryDAO.getShootoutHistory()).thenThrow(new SQLException());
+        assertThrows(SQLException.class, () -> service.getMatchHistory());
+        verify(connection).close();
     }
 }
