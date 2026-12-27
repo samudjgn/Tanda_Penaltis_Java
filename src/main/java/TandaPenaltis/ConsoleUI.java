@@ -54,9 +54,12 @@ public class ConsoleUI {
         return request.equalsIgnoreCase("S");
     }
 
-    public void showSQLException(SQLException e) {
+    public void showInsertionSQLException(SQLException e) {
         System.out.println("Error en la base de datos, la tanda no se guardó. [" + e.getMessage()+"]");
     }
 
+    public void showHistorySQLException(SQLException e){
+        System.out.println("Error en la base de datos, el historial no se pudo mostrar. ["+ e.getMessage()+ "]");
+    }
 }
 
