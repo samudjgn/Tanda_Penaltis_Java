@@ -84,7 +84,7 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
         int id_shootout = shootoutDAO.saveShootout(id_gk);
         ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 1, 0);
         ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 0, 1);
-        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 0, 0);
+        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 0, 1);
         details.add(penalty1);
         details.add(penalty2);
         details.add(penalty3);
@@ -130,9 +130,9 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
             int id_kicker3 = savePlayer(kicker3, "queryShootoutWithoutShot / kicker3");
             shootoutDAO.saveShootout(id_gk);
             int id_shootout2 = shootoutDAO.saveShootout(id_gk);
-            ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 5, 9);
-            ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 2, 4);
-            ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 3, 6);
+            ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 1, 0);
+            ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 0, 1);
+            ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 0, 1);
             details.add(penalty1);
             details.add(penalty2);
             details.add(penalty3);
@@ -185,10 +185,10 @@ public class ShootoutHistoryDAOImplTest extends TestMethodsClass {
         int id_kicker4 = savePlayer(kicker4, "twoDifferentShootouts / kicker4");
         int id_shootout = shootoutDAO.saveShootout(id_gk);
         int id_shootout2 = shootoutDAO.saveShootout(id_gk2);
-        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 5, 7);
-        ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 3, 6);
-        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 2, 4);
-        ShootoutRegisterDTO penalty4 = new ShootoutRegisterDTO(id_kicker4,1, 8);
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 1, 0);
+        ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 0, 1);
+        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 1, 0);
+        ShootoutRegisterDTO penalty4 = new ShootoutRegisterDTO(id_kicker4,1, 0);
         details.add(penalty1);
         details.add(penalty2);
         details2.add(penalty3);

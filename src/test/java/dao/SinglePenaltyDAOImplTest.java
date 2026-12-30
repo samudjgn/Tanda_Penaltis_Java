@@ -1,6 +1,5 @@
 package dao;
 
-import TandaPenaltis.PenaltyShootoutRegister;
 import TestClasses.TestMethodsClass;
 import dto.PlayerDTO;
 import dto.ShootoutRegisterDTO;
@@ -40,7 +39,7 @@ public class SinglePenaltyDAOImplTest extends TestMethodsClass {
         int id_shootout = shootoutDAO.saveShootout(id_gk);
         ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(id_kicker1, 1, 0);
         ShootoutRegisterDTO penalty2 = new ShootoutRegisterDTO(id_kicker2, 0, 1);
-        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 0, 0);
+        ShootoutRegisterDTO penalty3 = new ShootoutRegisterDTO(id_kicker3, 1, 0);
         details.add(penalty1);
         details.add(penalty2);
         details.add(penalty3);
@@ -106,6 +105,48 @@ public class SinglePenaltyDAOImplTest extends TestMethodsClass {
             assertTrue(rs.next(), "No hay elementos guardados en la lista de penaltis");
             assertEquals(0, rs.getInt("total"), "Con id de jugador inexistente no se deben haber guardado los datos");
         }
+    }
+
+    @Test
+    void invalidAmountOfStatsCase1() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("AbraCadabra", 1, 92);
+        PlayerDTO kicker1 = new PlayerDTO("WingardumLeviosa", 9, 91);
+        int idGk = playerDAO.savePlayer(gk);
+        int idKicker1 = playerDAO.savePlayer(kicker1);
+        int idshootout = shootoutDAO.saveShootout(idGk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(idKicker1,1, 1);
+        details.add(penalty1);
+        assertThrows(BatchUpdateException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Una cantidad de goles o atajadas inválida " +
+                "debe lanzar la excepción de integridad");
+    }
+
+    @Test
+    void invalidAmountOfStatsCase2() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("Ousiohsi", 1, 92);
+        PlayerDTO kicker1 = new PlayerDTO("Nojodaque", 9, 91);
+        int idGk = playerDAO.savePlayer(gk);
+        int idKicker1 = playerDAO.savePlayer(kicker1);
+        int idshootout = shootoutDAO.saveShootout(idGk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(idKicker1,0, 0);
+        details.add(penalty1);
+        assertThrows(BatchUpdateException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Una cantidad de goles o atajadas inválida " +
+                "debe lanzar la excepción de integridad");
+    }
+
+    @Test
+    void invalidAmountOfStatsCase3() throws SQLException{
+        PlayerDTO gk = new PlayerDTO("Diomedes Díaz", 1, 92);
+        PlayerDTO kicker1 = new PlayerDTO("Rafael Orozco", 9, 91);
+        int idGk = playerDAO.savePlayer(gk);
+        int idKicker1 = playerDAO.savePlayer(kicker1);
+        int idshootout = shootoutDAO.saveShootout(idGk);
+        List<ShootoutRegisterDTO> details = new ArrayList<>();
+        ShootoutRegisterDTO penalty1 = new ShootoutRegisterDTO(idKicker1,2, -1);
+        details.add(penalty1);
+        assertThrows(BatchUpdateException.class, ()-> singlepenaltyDAO.savePenaltyDetails(idshootout, details), "Una cantidad de goles o atajadas inválida " +
+                "debe lanzar la excepción de integridad");
     }
 
     @Test
